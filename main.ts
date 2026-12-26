@@ -1,13 +1,14 @@
 // Battery at 12 Percent: The Funniest One-Line Excuse —
-// make.fun entry. Opened 15:02 VN 26/12/2026, R1 cutoff
-// 23:02 VN 26/12, deadline 15:02 VN 27/12, pot $2.05, 10 paid
-// places, field 40 at ~15:15 VN 26/12 (parent live verify:
-// entry fee null, accepting, entries_made 0). Kit gate
-// (RULES.txt of this slug): program writes /output/entry.txt,
-// UTF-8 text of 1-140 characters, not only white space.
-// Judge brief: wit first, punchiness close behind (turn fast,
-// last word does the work), battery's own smug/pleading/sly
-// voice, freshness over recycled internet lines.
+// make.fun entry "Your Usual Tip". Opened 15:02 VN
+// 26/12/2026, R1 cutoff 23:02 VN 26/12, deadline 15:02 VN
+// 27/12, pot $2.05, 10 paid places, field 40 at ~15:15 VN
+// 26/12 (parent live verify: entry fee null, accepting,
+// entries_made 0). Kit gate (RULES.txt of this slug):
+// program writes /output/entry.txt, UTF-8 text of 1-140
+// characters, not only white space. Judge brief: wit first,
+// punchiness close behind (turn fast, last word does the
+// work), battery's own smug/pleading/sly voice, freshness
+// over recycled internet lines.
 // Crowded motifs to avoid: "12% is the new 0", lying
 // percentage, generic charger abandonment. So the excuse must
 // give the number 12 itself a job no stock joke gives it.
@@ -44,18 +45,31 @@
 // the recovery-program frame is a borrowed joke shape) and
 // #4 (raccoon image is funny but random; wit beats absurd
 // under this brief, and it needs 91 characters to land).
+// Final tightening pass: wording variants stress-tested —
+// "Your usual tip is 12%, so I took it and left." (46) buries
+// the number mid-line; "12% is what you tip, so I took it and
+// left." (44) loses the cheap-habit insult "usual" carries;
+// "I took your usual 12% tip and left." (36) is punchier but
+// cryptic about why the phone died, and on-subject clarity is
+// judge criterion one. Kept #2 as written and hardened the
+// self-checks below so the file can never drift off-gate:
+// single line, 1-140 chars, names 12%, ends on the punch
+// word, no links.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
 const line = "12% is your usual tip, so I took it and left.";
 
-// Contract: one line, 1-140 characters, no links.
+// Contract: one line, 1-140 characters, on-subject (names
+// 12%), punch word last, no links.
 if (line.includes("\n") || line.includes("\r")) {
   throw new Error("entry must be a single line");
 }
 if (line.trim().length < 1 || line.length > 140) {
   throw new Error(`entry is ${line.length} characters, gate allows 1-140`);
 }
+if (!line.includes("12%")) throw new Error("entry must name the 12 percent");
+if (!line.endsWith("left.")) throw new Error("punch word must stay last");
 if (/https?:\/\//.test(line)) throw new Error("entry must not contain links");
 
 const out = process.env.ENTRY_OUT ?? "/output/entry.txt";
