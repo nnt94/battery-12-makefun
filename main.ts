@@ -126,6 +126,13 @@ import { dirname } from "node:path";
 
 const line = "12% is your usual tip, so I took it and left.";
 
+// Character count as code points, matching how a UTF-8 gate
+// counts characters. String.length counts UTF-16 code units,
+// which only agrees for ASCII; using Array.from keeps the
+// check honest if the line is ever edited to include an
+// emoji or another character outside the basic plane.
+const charCount = Array.from(line).length;
+
 // Self-validation: fail loudly rather than write an entry
 // that could drift off-gate if someone edits the line later.
 // Each check mirrors one rule from the brief or the gate.
@@ -135,8 +142,21 @@ if (line.includes("\n") || line.includes("\r")) {
 if (line.trim().length < 1) {
   throw new Error("entry must not be only white space");
 }
-if (line.length > 140) {
-  throw new Error(`entry is ${line.length} characters, gate allows 1-140`);
+if (charCount > 140) {
+  throw new Error(`entry is ${charCount} characters, gate allows 1-140`);
+}
+if (line.includes("  ")) {
+  throw new Error("entry must not contain double spaces");
+}
+// The joke mechanism has three load-bearing pieces: the cheap
+// habit ("usual tip"), the pocketing ("took it"), and the
+// double-meaning exit ("left"). Guard all three so a future
+// tidy-up cannot silently flatten the line into a generic
+// battery complaint.
+for (const piece of ["usual tip", "took it", "left."]) {
+  if (!line.includes(piece)) {
+    throw new Error(`entry lost a load-bearing piece: ${piece}`);
+  }
 }
 if (!line.startsWith("12%")) {
   throw new Error("entry must open on the 12 percent for instant clarity");
@@ -155,4 +175,4 @@ const out = process.env.ENTRY_OUT ?? "/output/entry.txt";
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, line + "\n", "utf8");
 console.log(line);
-console.log(`(${line.length}/140 characters -> ${out})`);
+console.log(`(${charCount}/140 characters -> ${out})`);
