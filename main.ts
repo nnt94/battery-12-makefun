@@ -31,16 +31,23 @@
 //     your laptop could die at a respectable 40%.
 // 10. Boss typing (84): Your boss started typing, so I died
 //     at 12% before he could ask for one small favour.
-// Draft pick #1: the 88/12 split becomes a resignation with
-// notice served, and "every warning" doubles as the low-
-// battery alerts the owner swiped away. To be stress-tested
-// against #2 and #3, which make 12 mean something specific
-// (a tip, a recovery step) in far fewer characters.
+// Draft pick was #1 (pushed as v1). Revision pass: #1 is
+// clever but explains itself — 81 characters, two clauses of
+// setup, and the laugh is arithmetic. The brief says the
+// turn comes fast and the last word does the work, so #2
+// wins: 12% is exactly the cheap tip this owner leaves, the
+// battery pockets it like a waiter and walks, and "left"
+// means both departed and remaining — the one word the whole
+// line hangs on, saved for last. It also insults the owner,
+// which is the smug voice the brief asks for, in 45 chars.
+// Rejected in the same pass: #3 (powerless pun is neat but
+// the recovery-program frame is a borrowed joke shape) and
+// #4 (raccoon image is funny but random; wit beats absurd
+// under this brief, and it needs 91 characters to land).
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
-const line =
-  "I quit at 12%: the first 88% was my notice period, and you ignored every warning.";
+const line = "12% is your usual tip, so I took it and left.";
 
 // Contract: one line, 1-140 characters, no links.
 if (line.includes("\n") || line.includes("\r")) {
