@@ -167,6 +167,19 @@ if (!line.endsWith("left.")) {
 if (/https?:\/\//.test(line)) {
   throw new Error("entry must not contain links");
 }
+// Read-aloud test, final pass: one breath, one comma, one
+// turn. Adding "thanks" up front or "like a waiter" at the
+// end both diluted the sting, so the line stays bare. The
+// guards below keep that shape: exactly one percent sign
+// (a second number would steal focus from the 12) and
+// exactly one full stop (a second sentence would split the
+// single excuse the brief asks for).
+if (line.split("%").length !== 2) {
+  throw new Error("entry must contain exactly one percent sign");
+}
+if (line.split(".").length !== 2) {
+  throw new Error("entry must be exactly one sentence");
+}
 if (line !== line.trim()) {
   throw new Error("entry must not have leading or trailing spaces");
 }
